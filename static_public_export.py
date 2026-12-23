@@ -50,14 +50,22 @@ def public_card(row):
     result['images']=images
     return result
 
-def read_catalogue(fetch=curl):
+def read_catalogue(fetch=None,*,clock=time.monotonic,sleep=time.sleep):
+    # One shared budget covers the Free service waking and all catalogue pages.
+    # Immediate platform 503s must not exhaust the export after only 11 seconds.
+    deadline=clock()+105
     def page(path):
-        for attempt in range(3):
+        for attempt in range(6):
+            remaining=deadline-clock()
+            if remaining<=0:raise RuntimeError('Public catalogue request budget exhausted; retain old deployment')
             try:
-                raw,headers=fetch(API+path);return json.loads(raw),headers
+                raw,headers=fetch(API+path)if fetch is not None else curl(API+path,min(80,remaining))
+                return json.loads(raw),headers
             except RuntimeError as error:
-                if attempt>=2 or not re.search(r'HTTP (?:502|503|504)|transport failed: (?:28|52|56)',str(error)):raise
-                time.sleep((3,8)[attempt])
+                if attempt>=5 or not re.search(r'HTTP (?:502|503|504)|transport failed: (?:28|52|56)',str(error)):raise
+                delay=(2,6,12,20,20)[attempt]
+                if delay>=deadline-clock():raise
+                sleep(delay)
     places,_=page('/places?cards=true&include_unknown_price=true')
     if not isinstance(places,list)or not places:raise ValueError('Incomplete place catalogue')
     events=[];offset=0;total=None
