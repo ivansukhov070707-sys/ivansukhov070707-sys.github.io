@@ -1,0 +1,17 @@
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,#root{height:100dvh;overscroll-behavior-y:none}
+input,textarea{font-size:16px!important}
+input,textarea,button{-webkit-tap-highlight-color:transparent}
+textarea{resize:none}
+.leaflet-container{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:none}
+.nearby-map-pin{background:transparent;border:0}
+.leaflet-control-attribution{font-size:10px!important;color:#283227;background:#ffffffdc!important}
+.leaflet-control-attribution a{color:#285610}
+.leaflet-bottom.leaflet-left{bottom:110px}
+@media(display-mode:standalone){body,#root{height:100dvh}}
+/* Gallery buttons never capture the mobile swipe surface. */
+.nearby-photo-rail::-webkit-scrollbar { display: none; }
+.nearby-photo-arrows { display: none; position: absolute; inset: 0; align-items: center; justify-content: space-between; pointer-events: none; padding: 8px; }
+.nearby-photo-arrows button { pointer-events: auto; width: 40px; height: 44px; border: 1px solid #ffffff40; border-radius: 12px; background: #101014dd; color: #fff; font-size: 30px; cursor: pointer; }
+.nearby-photo-arrows button:disabled { opacity: .3; cursor: default; }
+@media (min-width: 768px) { .nearby-photo-arrows { display: flex; } }
