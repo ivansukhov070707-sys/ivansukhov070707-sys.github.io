@@ -1,8 +1,8 @@
 /* Generated app shell only: server data, media and map tiles stay on the network. */
 'use strict';
 const CACHE_PREFIX = 'nearby-shell-';
-const CACHE_NAME = CACHE_PREFIX + "fad7fc866d47afd3f8fd";
-const APP_SHELL = ["/_expo/static/js/web/%5Bid%5D-962b9b61a2a1cc799ae7692c910991bb.js","/_expo/static/js/web/__common-7c6c4f11055e13ad70dac46a6df7474d.js","/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js","/_expo/static/js/web/_layout-72f6c8dcd50249194f479fe683117241.js","/_expo/static/js/web/_layout-97df2d66d4e66f2a03c1e62fcde42c5b.js","/_expo/static/js/web/index-00cf64678894c8c1d80d9eb68e03f557.js","/_expo/static/js/web/index-e19f0609d2b46b39ca0b85643831444f.js","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf","/favicon.ico","/icons/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/index.html","/licenses/leaflet.txt","/manifest.webmanifest","/nearby-web.css","/pwa-register.js"];
+const CACHE_NAME = CACHE_PREFIX + "572c5b49409eecb56443";
+const APP_SHELL = ["/_expo/static/js/web/%5Bid%5D-895d1be80e6dea9c4000f4a969768f3e.js","/_expo/static/js/web/__common-6f1c7a510eb21c22b2f04fa47107b125.js","/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js","/_expo/static/js/web/_layout-72f6c8dcd50249194f479fe683117241.js","/_expo/static/js/web/_layout-97df2d66d4e66f2a03c1e62fcde42c5b.js","/_expo/static/js/web/index-1a3d03e445b7a5906b12ba7590caab73.js","/_expo/static/js/web/index-d35788acbefe577a512e9d4ab0e75fb2.js","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf","/favicon.ico","/icons/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/index.html","/licenses/leaflet.txt","/manifest.webmanifest","/nearby-web.css","/pwa-register.js"];
 const SHELL_PATHS = new Set(APP_SHELL);
 const NETWORK_ONLY_ROOTS = new Set(['api', 'media', 'uploads', 'storage', 'admin']);
 
