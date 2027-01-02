@@ -41,6 +41,12 @@ def public_card(row):
         'planning':{**take(planning,['environment','environment_note']),'suitability':{k:take(v,['value','note','basis','source_url','checked_at']) for k,v in (planning.get('suitability')or{}).items() if k in ('solo','couple','friends') and isinstance(v,dict)}},
         'provenance':{k:take(v,['verified','source_url','checked_at']) for k,v in (card.get('provenance')or{}).items() if k in ('address','schedule') and isinstance(v,dict)}}
     images=[]
+    # Reviewed public access facts only; never collector/source metadata.
+    transit=card.get('transit_access')
+    if isinstance(transit,dict):
+        result['card']['transit_access']={'destination':take(transit.get('destination')or{},['latitude','longitude','label','precision','source_url','checked_at']),
+            'limitations':transit.get('limitations')or[],
+            'stations':[take(s,['name','network','line','color','exit','latitude','longitude','origin_precision','walking_metres','walking_minutes','method','source_url','checked_at','coordinate_source_url','coordinate_checked_at','note'])for s in transit.get('stations',[])[:3]if isinstance(s,dict)]}
     for image in row.get('images')or[]:
         if not isinstance(image,dict):raise ValueError('Invalid public image')
         iid=image.get('id');url=image.get('url')
